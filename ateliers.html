@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les ateliers de janvier — Clé de 15</title>
+  <meta name="description" content="Les ateliers de réparation vélo de janvier à Montbéliard : deux heures, huit personnes, outils fournis.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">Clé de 15</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="ateliers.html" aria-current="page">Les ateliers</a></li>
+        <li><a href="association.html">L’association</a></li>
+        <li><a href="contact.html">Contact et adhésion</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="ateliers.html" aria-current="page">Les ateliers</a></li>
+      </ol>
+    </nav>
+
+    <h1>Les ateliers de janvier</h1>
+    <p class="chapo">Chaque atelier dure deux heures et accueille huit personnes. Vous venez avec votre vélo, nous fournissons les outils. Gratuit pour les adhérents, 5&nbsp;€ sinon.</p>
+
+    <form class="filtres" method="get">
+      <fieldset>
+        <legend>Filtrer les ateliers</legend>
+        <label for="niveau">Niveau</label>
+        <select id="niveau" name="niveau">
+          <option value="tous">Tous</option>
+          <option value="debutant">Débutant</option>
+          <option value="intermediaire">Intermédiaire</option>
+          <option value="confirme">Confirmé</option>
+        </select>
+        <label for="mois">Mois</label>
+        <select id="mois" name="mois">
+          <option value="2027-01">Janvier 2027</option>
+          <option value="2027-02">Février 2027</option>
+        </select>
+        <button type="submit">Filtrer</button>
+      </fieldset>
+    </form>
+
+    <p class="compteur">6 ateliers en janvier</p>
+
+    <ul class="cartes">
+      <li>
+        <article class="carte">
+          <img src="images/item-1-devoiler-une-roue.jpg" alt="Une roue de vélo sur un dévoileur" width="800" height="533" loading="lazy">
+          <p class="etiquette">Confirmé</p>
+          <h2>Dévoiler une roue</h2>
+          <p><time datetime="2027-01-09T10:00">Sam. 9 janv.</time> · 10 h – 12 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+      <li>
+        <article class="carte">
+          <img src="images/item-2-bien-eclaire-bien-vu.jpg" alt="Un vélo éclairé la nuit en ville" width="600" height="800" loading="lazy">
+          <p class="etiquette">Débutant</p>
+          <h2>Bien éclairé, bien vu&nbsp;: l’hiver à vélo</h2>
+          <p><time datetime="2027-01-13T18:00">Mer. 13 janv.</time> · 18 h – 20 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+      <li>
+        <article class="carte">
+          <img src="images/item-3-reparer-une-crevaison.jpg" alt="Des démonte-pneus sur un pneu" width="800" height="532" loading="lazy">
+          <p class="etiquette">Débutant</p>
+          <h2><a href="atelier-crevaison.html">Réparer une crevaison</a></h2>
+          <p><time datetime="2027-01-16T10:00">Sam. 16 janv.</time> · 10 h – 12 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+      <li>
+        <article class="carte">
+          <img src="images/item-4-regler-ses-freins.jpg" alt="Une clé Allen sur un étrier de frein" width="800" height="450" loading="lazy">
+          <p class="etiquette">Intermédiaire</p>
+          <h2><a href="atelier-freins.html">Régler ses freins à disque</a></h2>
+          <p><time datetime="2027-01-20T18:00">Mer. 20 janv.</time> · 18 h – 20 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+      <li>
+        <article class="carte">
+          <img src="images/item-5-entretenir-sa-transmission.jpg" alt="Une chaîne et un dérailleur huilés" width="800" height="495" loading="lazy">
+          <p class="etiquette">Débutant</p>
+          <h2>Entretenir sa transmission</h2>
+          <p><time datetime="2027-01-23T10:00">Sam. 23 janv.</time> · 10 h – 12 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+      <li>
+        <article class="carte">
+          <img src="images/item-6-atelier-libre.jpg" alt="Un atelier vélo animé, plusieurs personnes" width="800" height="533" loading="lazy">
+          <p class="etiquette">Tous niveaux</p>
+          <h2>Atelier libre&nbsp;: venez avec votre panne</h2>
+          <p><time datetime="2027-01-27T17:00">Mer. 27 janv.</time> · 17 h – 20 h</p>
+          <p>L’atelier, Montbéliard</p>
+        </article>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="pied">
+    <p class="pied-nom">Clé de 15</p>
+    <p>Atelier vélo participatif</p>
+    <address>
+      14 rue de la Côte, 25200 Montbéliard<br>
+      Courriel&nbsp;: <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a><br>
+      Téléphone&nbsp;: <a href="tel:+33353010015">03 53 01 00 15</a>
+    </address>
+    <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+    <nav aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="ateliers.html">Les ateliers</a></li>
+        <li><a href="association.html">L’association</a></li>
+        <li><a href="contact.html">Contact et adhésion</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p><small>© 2027 Clé de 15 — association loi 1901</small></p>
+  </footer>
+</body>
+</html>
