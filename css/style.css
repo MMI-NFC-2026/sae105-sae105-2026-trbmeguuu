@@ -1,16 +1,21 @@
 /* ==========================================================================
    Clé de 15 — feuille de styles
-   Repris du TP 4 / TP 5 (BBrands) et adapté à la charte « Contrasté énergique ».
-   Pas de class ni d’id dans le HTML : on cible par balise et par position.
+   Construite comme celles des TP R111 (BBrands) et R112 :
+     · variables relevées dans Figma, nommées par rôle (TP 4) ;
+     · une classe par composant, nommée en BEM (TP 5) : bloc__element--modificateur ;
+     · mise en page en flex + gap (TP 5) — pas de grille : c’est le S2 (R212) ;
+     · états :hover, :focus-visible et :active sur tout ce qui est interactif (TP 5) ;
+     · deux durées et prefers-reduced-motion pour tout le site (TP 5) ;
+     · menu en popover qui apparaît en fondu (R112 TP 2, R111 TP 5).
 
    Ce qui fait que le site S’ADAPTE AU ZOOM :
-     1. les tailles de texte et l’échelle d’espacement sont en rem (pas en px) ;
-     2. les line-height sont SANS unité ;
-     3. les images ne dépassent jamais leur conteneur (max-width: 100%) ;
-     4. pas de hauteur fixe sur ce qui contient du texte (min-height à la place) ;
+     1. tailles de texte et espacements en rem (pas en px) ;
+     2. line-height SANS unité ;
+     3. médias limités à leur conteneur (max-width: 100%) ;
+     4. aucune hauteur fixe sur un bloc qui contient du texte (min-height) ;
      5. seule la gouttière reste en px : elle n’a pas à grandir avec le texte.
-   + dans CHAQUE page HTML, dans le <head> :
-     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   Plan : 1. Variables · 2. Bases · 3. Composants communs · 4. Accueil · 5. Pages intérieures
    ========================================================================== */
 
 
@@ -65,19 +70,21 @@
   /* Sur grand écran, le contenu est centré sur 70rem (1120 px) au maximum */
   --marge: max(var(--gouttiere), (100% - 70rem) / 2);
 
-  /* Icônes Lucide (licence ISC), utilisées comme masques : elles prennent la couleur du texte */
-  --icone-cle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/></svg>");
-  --icone-fleche: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg>");
-  --icone-calendrier: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>");
-  --icone-lieu: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/><circle cx='12' cy='10' r='3'/></svg>");
-  --icone-courriel: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/></svg>");
-  --icone-telephone: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg>");
-  --icone-menu: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M4 6h16M4 12h16M4 18h16'/></svg>");
-  --icone-fermer: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'><path d='M18 6 6 18M6 6l12 12'/></svg>");
+  /* Durées (R111 TP 5) : --duree pour les couleurs et l’opacité,
+     --duree-mouvement pour les transform. Seule la seconde passe à 0. */
+  --duree: 180ms;
+  --duree-mouvement: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
+
 }
 
 
-/* 2. Bases
+/* 2. Bases — balises seules, valables sur toutes les pages
    -------------------------------------------------------------------------- */
 /* Polices hébergées sur le site (Barlow, licence SIL OFL) */
 @font-face {
@@ -154,16 +161,23 @@ p {
   margin-block-end: var(--espace-m);
 }
 
-/* Chapô (Corps/Chapô) : le paragraphe qui suit le titre principal */
-h1 + p {
-  font-size: var(--taille-moyenne);
-  line-height: 1.45;
-}
-
 a {
   color: inherit;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.15em;
+  transition: color var(--duree);
+}
+a:hover {
+  color: var(--accent);
+}
+a:active {
+  color: var(--accent-survol);
+}
+
+/* Focus visible au clavier, partout */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* Les médias ne dépassent jamais leur conteneur */
@@ -176,59 +190,28 @@ video {
   height: auto;
 }
 
-/* Focus visible au clavier, partout */
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Icône générique : un carré de la couleur du texte, découpé par le masque.
-   Sa taille est en em : elle grandit avec le texte quand on zoome. */
-header > a:first-child::before,
-footer > p:first-child::before,
-main section > a:last-child::after,
-article p:has(time)::before,
-article p:has(time) + p::before,
-footer a[href^="mailto"]::before,
-footer a[href^="tel"]::before,
-header button::before {
-  content: "";
-  display: inline-block;
-  flex-shrink: 0;
-  width: 1em;
-  height: 1em;
-  background-color: currentColor;
-  mask: var(--icone) center / contain no-repeat;
-}
-
-
-/* 3. Blocs — la gouttière (le contenu ne touche pas les bords)
-   -------------------------------------------------------------------------- */
-header,
-footer,
+/* Le contenu ne touche pas les bords : sur les ENFANTS de main (R111 TP 4),
+   pour que les fonds colorés des sections touchent, eux, les bords. */
 main > * {
   padding-inline: var(--marge);
 }
 
-main > section {
-  padding-block: var(--espace-xxl);
-}
 
-
-/* 4. En-tête et menu
+/* 3. Composants communs — une classe, un seul jeu de règles, partout
    -------------------------------------------------------------------------- */
-header {
+
+/* --- En-tête (header) --- */
+.header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   min-height: 4rem;
+  padding-inline: var(--marge);
   background-color: var(--surface);
   border-bottom: var(--trait-fin) solid var(--bordure);
 }
 
-/* Logo : pictogramme clé à molette + nom */
-header > a:first-child {
+.header__logo {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-xs);
@@ -238,75 +221,133 @@ header > a:first-child {
   font-weight: 800;
   text-decoration: none;
 }
-header > a:first-child::before {
-  --icone: var(--icone-cle);
-  color: var(--accent);
-  font-size: 1.2em;
-}
 
-/* Bouton du menu (affiché par le JavaScript) */
-header button {
-  display: inline-grid;
-  place-items: center;
+/* Boutons du menu : trois barres (ouvrir) et deux barres en croix (fermer) */
+.header__menu-button,
+.header__menu-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   width: var(--dimension-controle);
   height: var(--dimension-controle);
   margin-inline-end: calc(var(--espace-s) * -1);
   padding: 0;
-  font-size: 1.5rem;
   color: var(--texte);
   background: none;
   border: 0;
   cursor: pointer;
+  transition: background-color var(--duree);
 }
-header button[hidden] { display: none; }
-header button::before { --icone: var(--icone-menu); }
-header button[aria-expanded="true"]::before { --icone: var(--icone-fermer); }
+.header__menu-button:hover,
+.header__menu-close:hover {
+  background-color: var(--surface-alternative);
+}
+.header__menu-button:active,
+.header__menu-close:active {
+  background-color: var(--accent-vif);
+}
 
-/* Menu : une colonne de liens sous l’en-tête sur mobile */
-header nav { flex-basis: 100%; }
-header nav ul {
+.header__menu-bar {
+  display: block;
+  width: 1.5rem;
+  height: var(--trait-fort);
+  background-color: currentColor;
+  transition: transform var(--duree-mouvement);
+}
+
+/* La croix : les deux barres se rejoignent au centre et pivotent */
+.header__menu-close {
+  gap: 0;
+}
+.header__menu:popover-open .header__menu-close .header__menu-bar:nth-child(1) {
+  transform: translateY(1px) rotate(45deg);
+}
+.header__menu:popover-open .header__menu-close .header__menu-bar:nth-child(2) {
+  transform: translateY(-1px) rotate(-45deg);
+}
+/* À l’ouverture, les barres partent de la position « hamburger » */
+@starting-style {
+  .header__menu:popover-open .header__menu-close .header__menu-bar {
+    transform: none;
+  }
+}
+
+/* Le panneau : popover plein écran (R112 TP 2) qui apparaît en fondu (R111 TP 5).
+   display: flex va SEULEMENT dans :popover-open, sinon le menu ne se fermerait plus. */
+.header__menu {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  padding: 0 0 var(--espace-m);
+  padding: 0 var(--marge);
+  border: 0;
+  color: var(--texte);
+  background-color: var(--surface);
+  opacity: 0;
+  transition: opacity var(--duree),
+              overlay var(--duree) allow-discrete,
+              display var(--duree) allow-discrete;
+}
+.header__menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+}
+@starting-style {
+  .header__menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* La page ne défile plus tant que le menu est ouvert (:has(), R112 TP 2) */
+html:has(.header__menu:popover-open) {
+  overflow: hidden;
+}
+
+.header__menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+  border-bottom: var(--trait-fin) solid var(--bordure);
+}
+
+.header__menu-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--espace-m) 0;
   list-style: none;
 }
-header nav a {
+.header__menu-list a {
   display: flex;
   align-items: center;
   min-height: var(--dimension-controle);
-  font-weight: 700;
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  font-weight: 800;
   text-decoration: none;
-  border-top: var(--trait-fin) solid var(--surface-alternative);
+  border-bottom: var(--trait-fin) solid var(--surface-alternative);
 }
-/* Page en cours : soulignée en rouge */
-header nav a[aria-current="page"] {
+/* Page en cours : signalée autrement que par la couleur — soulignée (maquette) */
+.header__menu-list a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
-  text-underline-offset: 0.4em;
-}
-header nav a:hover { color: var(--accent); }
-
-/* Écran large : plus de burger, le menu s’affiche en ligne.
-   Le point de rupture est en em : quand on zoome, on repasse au burger. */
-@media (min-width: 60em) {
-  header button { display: none; }
-  header nav,
-  header nav[hidden] { display: block; flex-basis: auto; }
-  header nav ul { display: flex; gap: var(--espace-xl); padding: 0; }
-  header nav a { border-top: 0; }
+  text-underline-offset: 0.3em;
 }
 
 
-/* 5. Accueil
-   -------------------------------------------------------------------------- */
-
-/* Boutons : le lien qui termine une section */
-main section > a:last-child {
+/* --- Bouton-lien (accroche, liste, adhésion, fiches, formulaires) --- */
+.bouton {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-xs);
-  min-height: var(--dimension-controle);
+  min-height: var(--dimension-controle);   /* cible tactile ≥ 44 px */
   padding: var(--espace-s) var(--espace-l);
+  font-family: inherit;
+  font-size: var(--taille-normale);
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -314,16 +355,40 @@ main section > a:last-child {
   background-color: var(--accent);
   border: var(--trait-fort) solid var(--accent);
   border-radius: var(--rayon);
+  cursor: pointer;
+  transition: background-color var(--duree),
+              border-color var(--duree),
+              transform var(--duree-mouvement);
 }
-main section > a:last-child::after { --icone: var(--icone-fleche); }
-main section > a:last-child:hover {
+.bouton img {
+  width: 1.25em;
+  height: 1.25em;
+}
+.bouton:hover {
+  color: var(--texte-inverse);
   background-color: var(--accent-survol);
   border-color: var(--accent-survol);
 }
+/* Le bouton s’enfonce légèrement au clic */
+.bouton:active {
+  transform: translateY(2px);
+}
 
-/* Étiquette jaune (accroche et cartes) */
-main > section:first-child > p:first-child,
-article > p:first-of-type {
+/* Variante : contour noir sur fond blanc (« Tous les ateliers de janvier ») */
+.bouton--secondaire {
+  color: var(--texte);
+  background-color: var(--surface);
+  border-color: var(--bordure);
+}
+.bouton--secondaire:hover {
+  color: var(--texte);
+  background-color: var(--accent-vif);
+  border-color: var(--bordure);
+}
+
+
+/* --- Étiquette jaune (accroche, cartes, fiches) --- */
+.etiquette {
   width: fit-content;
   padding: var(--espace-xxs) var(--espace-xs);
   font-size: var(--taille-petite);
@@ -335,85 +400,67 @@ article > p:first-of-type {
   background-color: var(--accent-vif);
 }
 
-/* --- Accroche : le défi de la charte ---
-   Deux fonds superposés : le dégradé (voile) au-dessus, la photo en dessous.
-   Le voile fonce vers le bas, là où se trouve le texte : au moins 55 % de noir
-   derrière le titre, 92 % derrière le chapô et le bouton.
-   Piège d’accessibilité : si la photo ne charge pas, le texte blanc doit rester
-   lisible. D’où la couleur de fond noire, posée sous la photo.
-   Zoom : min-height (et pas height) — si le texte grandit, le bloc grandit avec. */
-main > section:first-child {
+
+/* --- Section : rythme vertical, et variante sur fond gris --- */
+.section {
+  display: flow-root;       /* la marge du dernier enfant ne s’échappe pas (R111 TP 4) */
+  padding-block: var(--espace-xxl);
+}
+.section--alternative {
+  background-color: var(--surface-alternative);
+}
+
+
+/* --- Liste de cartes : flex + gap (R111 TP 5).
+       Chaque carte fait au moins 17,5 rem : sur petit écran (ou zoomé),
+       elles passent toutes seules les unes sous les autres. --- */
+.cartes {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  min-height: 37.5rem;  /* 600 px */
-  color: var(--texte-inverse);
-  background-color: var(--surface-inverse);
-  background-image:
-    linear-gradient(to bottom, var(--voile-haut) 0%, var(--voile-milieu) 35%, var(--voile-bas) 75%),
-    url("../images/accroche.jpg");
-  background-size: cover;
-  background-position: center;
-}
-main > section:first-child h1 { max-width: 14ch; }
-main > section:first-child h1 + p { max-width: 40ch; }
-main > section:first-child :focus-visible { outline-color: var(--accent-vif); }
-
-/* --- Les prochains ateliers --- */
-main > section:nth-child(2) { background-color: var(--surface-alternative); }
-
-/* Bouton secondaire : contour noir */
-main > section:nth-child(2) > a:last-child {
-  color: var(--texte);
-  background-color: var(--surface);
-  border-color: var(--bordure);
-}
-main > section:nth-child(2) > a:last-child:hover {
-  color: var(--texte-inverse);
-  background-color: var(--surface-inverse);
-}
-
-/* Liste de cartes : autant de colonnes que la place le permet.
-   Quand on zoome, les colonnes passent toutes seules les unes sous les autres. */
-ul:has(> li > article) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17.5rem, 100%), 1fr));
+  flex-wrap: wrap;
   gap: var(--espace-l);
   margin: var(--espace-xl) 0;
   padding: 0;
   list-style: none;
 }
+.cartes > li {
+  flex: 1 1 17.5rem;
+}
 
-/* Carte atelier */
-article:has(> img) {
+/* --- Carte atelier --- */
+.carte {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
+  padding-block-end: var(--espace-s);
   background-color: var(--surface);
   border: var(--trait-fort) solid var(--bordure);
 }
-article:has(> img) > img {
+.carte__image {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-bottom: var(--trait-fort) solid var(--bordure);
 }
-article:has(> img) > :not(img) { margin-inline: var(--espace-m); }
-article:has(> img) > p:first-of-type { margin-block-start: var(--espace-m); }
-article:has(> img) h3 a { text-decoration: none; }
-/* Toute la carte devient cliquable : le lien du titre s’étend sur la carte */
-article:has(> img) h3 a::after {
+.carte > :not(.carte__image) {
+  margin-inline: var(--espace-m);
+}
+.carte__niveau {
+  margin-block: var(--espace-m) var(--espace-s);
+}
+.carte__titre a {
+  text-decoration: none;
+}
+/* Toute la carte est cliquable : le lien du titre s’étend sur la carte (CM 9) */
+.carte__titre a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-article:has(> img):has(a:hover) h3 a { text-decoration: underline; }
-
-/* Date et lieu, avec leurs icônes */
-article p:has(time),
-article p:has(time) + p {
+.carte:hover .carte__titre a {
+  text-decoration: underline;
+}
+.carte__info {
   display: flex;
   align-items: center;
   gap: var(--espace-xs);
@@ -421,129 +468,54 @@ article p:has(time) + p {
   font-size: var(--taille-petite);
   color: var(--texte-secondaire);
 }
-article p:has(time) + p { margin-block-end: var(--espace-m); }
-article p:has(time)::before { --icone: var(--icone-calendrier); font-size: 1.15em; }
-article p:has(time) + p::before { --icone: var(--icone-lieu); font-size: 1.15em; }
+.carte__info img {
+  width: 1.15em;
+  height: 1.15em;
+}
 
-/* --- Comment ça marche : étapes numérotées --- */
-section > ol {
-  counter-reset: etape;
-  display: grid;
-  gap: var(--espace-l);
-  margin: var(--espace-xl) 0 0;
-  padding: 0;
-  list-style: none;
-}
-section > ol > li {
-  counter-increment: etape;
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  column-gap: var(--espace-m);
-}
-section > ol > li::before {
-  content: counter(etape);
-  grid-row: span 2;
-  font-family: var(--police-titre);
-  font-size: var(--taille-tres-grande);
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--accent);
-}
-section > ol h3 { margin-block-end: var(--espace-xxs); }
-section > ol p { margin: 0; color: var(--texte-secondaire); }
 
-/* --- Témoignage : bloc noir --- */
-main > figure:not(:has(video)) {
+/* --- Témoignage / citation : bloc noir (accueil, association) --- */
+.temoignage {
   margin: 0;
   padding-block: var(--espace-xxl);
   color: var(--texte-inverse);
   background-color: var(--surface-inverse);
 }
-main > figure:not(:has(video)) p {               /* Titre/2 */
+.temoignage__citation {                 /* Titre/2 */
   font-family: var(--police-titre);
   font-size: var(--taille-grande);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-main > figure:not(:has(video)) figcaption {
+.temoignage__auteur {
   font-size: var(--taille-petite);
   font-weight: 700;
   color: var(--accent-vif);
 }
 
-/* --- Adhésion : la dernière section --- */
-main > section:last-child p { max-width: 60ch; }
 
-
-/* 6. Pied de page
-   -------------------------------------------------------------------------- */
-footer {
-  padding-block: var(--espace-xxl);
-  font-size: var(--taille-petite);
-  color: var(--texte-inverse);
-  background-color: var(--surface-inverse);
-}
-footer p,
-footer address {
-  margin: 0 0 var(--espace-xs);
-  font-style: normal;
-}
-
-/* Nom de l’association, avec le pictogramme jaune */
-footer > p:first-child {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-xs);
-  margin-block-end: var(--espace-l);
-  font-family: var(--police-titre);
-  font-size: var(--taille-grande);
-  font-weight: 800;
-  line-height: 1.2;
-}
-footer > p:first-child::before { --icone: var(--icone-cle); color: var(--accent-vif); }
-footer > p:nth-child(2) { font-weight: 700; }
-
-footer a[href^="mailto"],
-footer a[href^="tel"] {
+/* --- Lien avec flèche (404, plan d’accès) --- */
+.lien-fleche {
   display: inline-flex;
   align-items: center;
   gap: var(--espace-xs);
   min-height: var(--cible-min);
+  font-weight: 700;
 }
-footer a[href^="mailto"]::before { --icone: var(--icone-courriel); color: var(--accent-vif); font-size: 1.25em; }
-footer a[href^="tel"]::before { --icone: var(--icone-telephone); color: var(--accent-vif); font-size: 1.25em; }
-
-footer nav {
-  margin-block: var(--espace-l);
-  padding-block-start: var(--espace-m);
-  border-top: var(--trait-fin) solid var(--texte-secondaire);
-}
-footer nav ul { margin: 0; padding: 0; list-style: none; }
-footer nav a {
-  display: flex;
-  align-items: center;
-  min-height: var(--cible-min);
-  text-decoration: none;
-}
-footer nav a:hover { text-decoration: underline; }
-footer small { font-size: inherit; color: var(--accent-vif); }
-footer :focus-visible { outline-color: var(--accent-vif); }
-
-@media (min-width: 60em) {
-  footer nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--espace-xl); }
+.liens-fleche {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 
-/* 7. Pages intérieures (mise en forme complète : jeudi)
-   -------------------------------------------------------------------------- */
-
-/* Fil d’Ariane */
-main > nav:first-child {
+/* --- Fil d’Ariane --- */
+.fil-ariane {
   padding-block: var(--espace-m);
   font-size: var(--taille-petite);
 }
-main > nav:first-child ol {
+.fil-ariane ol {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espace-xs);
@@ -551,12 +523,205 @@ main > nav:first-child ol {
   padding: 0;
   list-style: none;
 }
-main > nav:first-child li + li::before {
+.fil-ariane li + li::before {
   content: "/";
   margin-inline-end: var(--espace-xs);
   color: var(--texte-secondaire);
 }
-main > nav:first-child a[aria-current="page"] {
+.fil-ariane a[aria-current="page"] {
   font-weight: 700;
   text-decoration: none;
+}
+
+
+/* --- Pied de page sombre --- */
+.footer {
+  padding: var(--espace-xxl) var(--marge);
+  font-size: var(--taille-petite);
+  color: var(--texte-inverse);
+  background-color: var(--surface-inverse);
+}
+.footer p {
+  margin: 0 0 var(--espace-xs);
+}
+.footer a:hover {
+  color: var(--accent-vif);
+}
+.footer :focus-visible {
+  outline-color: var(--accent-vif);
+}
+
+.footer__nom {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  font-family: var(--police-titre);
+  font-size: var(--taille-grande);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.footer .footer__nom {
+  margin-block-end: var(--espace-l);
+}
+.footer__baseline {
+  font-weight: 700;
+}
+.footer__adresse {
+  font-style: normal;
+}
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-xs);
+  min-height: var(--cible-min);
+}
+.footer__contact img {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.footer__nav {
+  margin-block: var(--espace-l);
+  padding-block-start: var(--espace-m);
+  border-top: var(--trait-fin) solid var(--texte-secondaire);
+}
+.footer__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__liens a {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible-min);
+  text-decoration: none;
+}
+.footer__liens a:hover {
+  text-decoration: underline;
+}
+.footer__copyright small {
+  font-size: inherit;
+  color: var(--accent-vif);
+}
+
+
+/* 4. Accueil
+   -------------------------------------------------------------------------- */
+
+/* --- Accroche : le défi de la charte ---
+   Deux fonds superposés : le dégradé (voile) au-dessus, la photo en dessous.
+   Le voile fonce vers le bas, là où se trouve le texte : au moins 55 % de noir
+   derrière le titre, 92 % derrière le chapô et le bouton.
+   Piège d’accessibilité : si la photo ne charge pas, le texte blanc doit rester
+   lisible. D’où la couleur de fond noire, posée sous la photo.
+   Zoom : min-height (et pas height) — si le texte grandit, le bloc grandit avec. */
+.accroche {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 37.5rem;  /* 600 px */
+  padding-block: var(--espace-xxl);
+  color: var(--texte-inverse);
+  background-color: var(--surface-inverse);
+  background-image:
+    linear-gradient(to bottom, var(--voile-haut) 0%, var(--voile-milieu) 35%, var(--voile-bas) 75%),
+    url("../images/accroche.webp");
+  background-size: cover;
+  background-position: center;
+}
+.accroche .etiquette {
+  margin-block-end: var(--espace-m);
+}
+.accroche__titre {
+  max-width: 14ch;
+}
+.accroche__chapo {                       /* Corps/Chapô */
+  max-width: 40ch;
+  font-size: var(--taille-moyenne);
+  line-height: 1.45;
+}
+.accroche :focus-visible {
+  outline-color: var(--accent-vif);
+}
+
+/* --- Comment ça marche : étapes numérotées (counter, outil vu dans le tableau des chartes) --- */
+.etapes {
+  counter-reset: etape;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: var(--espace-xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.etape {
+  counter-increment: etape;
+  position: relative;
+  padding-inline-start: 3rem;
+}
+.etape::before {
+  content: counter(etape);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-tres-grande);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.etape__titre {
+  margin-block-end: var(--espace-xxs);
+}
+.etape__texte {
+  margin: 0;
+  color: var(--texte-secondaire);
+}
+
+
+/* 5. Pages intérieures (mise en forme complète : jeudi)
+   -------------------------------------------------------------------------- */
+
+/* Vidéo de l’association */
+.video {
+  margin-block: var(--espace-xl);
+}
+
+/* Plan d’accès (page contact) : l’image, puis le lien vers OpenStreetMap */
+.plan {
+  width: 100%;
+  margin-block: var(--espace-m) var(--espace-xs);
+  border: var(--trait-fin) solid var(--bordure);
+}
+
+/* Formulaire de recherche (404) */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin-block-start: var(--espace-xl);
+  padding: var(--espace-l);
+  background-color: var(--surface-alternative);
+}
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  width: 100%;
+  font-weight: 700;
+}
+.champ input {
+  min-height: var(--dimension-controle);
+  padding-inline: var(--espace-m);
+  font: inherit;
+  font-weight: 400;
+  background-color: var(--surface);
+  border: var(--trait-fort) solid var(--bordure);   /* contraste ≥ 3:1 */
+  border-radius: var(--rayon);
 }

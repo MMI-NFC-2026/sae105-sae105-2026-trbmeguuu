@@ -5,15 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>L’association — Clé de 15</title>
   <meta name="description" content="Depuis 2019, Clé de 15 apprend aux habitants du Pays de Montbéliard à réparer leur vélo eux-mêmes.">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <!-- Préchargement des polices du premier écran (R111 TP 5) -->
+  <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/menu.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="index.html">Clé de 15</a>
-    <button type="button" aria-expanded="false" aria-label="Menu" hidden></button>
-    <nav aria-label="Navigation principale">
-      <ul>
+  <header class="header">
+    <a class="header__logo" href="index.html"><img src="icons/cle-rouge.svg" alt="" width="24" height="24"> Clé de 15</a>
+
+    <!-- Menu en popover (R112 TP 2, R111 TP 5) : il s’ouvre et se ferme sans JavaScript,
+         Échap et un clic à l’extérieur le referment, le navigateur gère le focus. -->
+    <button class="header__menu-button" type="button" popovertarget="menu" aria-label="Ouvrir le menu">
+      <span class="header__menu-bar" aria-hidden="true"></span>
+      <span class="header__menu-bar" aria-hidden="true"></span>
+      <span class="header__menu-bar" aria-hidden="true"></span>
+    </button>
+    <nav class="header__menu" id="menu" popover aria-label="Navigation principale">
+      <div class="header__menu-top">
+        <a class="header__logo" href="index.html"><img src="icons/cle-rouge.svg" alt="" width="24" height="24"> Clé de 15</a>
+        <button class="header__menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fermer le menu" autofocus>
+          <span class="header__menu-bar" aria-hidden="true"></span>
+          <span class="header__menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+      <ul class="header__menu-list">
         <li><a href="ateliers.html">Les ateliers</a></li>
         <li><a href="association.html" aria-current="page">L’association</a></li>
         <li><a href="contact.html">Contact et adhésion</a></li>
@@ -23,7 +40,7 @@
   </header>
 
   <main>
-    <nav aria-label="Fil d’Ariane">
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
       <ol>
         <li><a href="index.html">Accueil</a></li>
         <li><a href="association.html" aria-current="page">L’association</a></li>
@@ -33,8 +50,8 @@
     <h1>L’association</h1>
     <p>Depuis 2019, Clé de 15 apprend aux habitants du Pays de Montbéliard à réparer leur vélo eux-mêmes. Une centaine d’adhérents, quinze bénévoles, un local de 80&nbsp;m².</p>
 
-    <figure>
-      <video controls preload="none" width="960" height="506" poster="images/video-affiche.jpg">
+    <figure class="video">
+      <video controls muted preload="none" width="960" height="506" poster="images/video-affiche.webp">
         <source src="videos/atelier.mp4" type="video/mp4">
         <track kind="subtitles" src="videos/atelier.vtt" srclang="fr" label="Français" default>
       </video>
@@ -48,9 +65,9 @@
       <p>En 2021, la ville nous confie un ancien local commercial rue de la Côte. Nous y avons installé six postes de travail, un stock de pièces de réemploi et une bibliothèque de prêt d’outils.</p>
     </section>
 
-    <figure>
-      <p>«&nbsp;On ne répare pas les vélos des gens. On leur apprend à le faire, et ça change tout.&nbsp;»</p>
-      <figcaption>— Martine Roux, cofondatrice</figcaption>
+    <figure class="temoignage">
+      <p class="temoignage__citation">«&nbsp;On ne répare pas les vélos des gens. On leur apprend à le faire, et ça change tout.&nbsp;»</p>
+      <figcaption class="temoignage__auteur">— Martine Roux, cofondatrice</figcaption>
     </figure>
 
     <section>
@@ -83,24 +100,24 @@
     </section>
   </main>
 
-  <footer>
-    <p>Clé de 15</p>
-    <p>Atelier vélo participatif</p>
-    <address>
-      14 rue de la Côte, 25200 Montbéliard<br>
-      Courriel&nbsp;: <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a><br>
-      Téléphone&nbsp;: <a href="tel:+33353010015">03 53 01 00 15</a>
+  <footer class="footer">
+    <p class="footer__nom"><img src="icons/cle-jaune.svg" alt="" width="24" height="24"> Clé de 15</p>
+    <p class="footer__baseline">Atelier vélo participatif</p>
+    <address class="footer__adresse">
+      <p>14 rue de la Côte, 25200 Montbéliard</p>
+      <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+      <p class="footer__contact"><img src="icons/courriel-jaune.svg" alt="" width="20" height="20"> Courriel&nbsp;: <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></p>
+      <p class="footer__contact"><img src="icons/telephone-jaune.svg" alt="" width="20" height="20"> Téléphone&nbsp;: <a href="tel:+33353010015">03 53 01 00 15</a></p>
     </address>
-    <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
-    <nav aria-label="Liens du pied de page">
-      <ul>
+    <nav class="footer__nav" aria-label="Liens du pied de page">
+      <ul class="footer__liens">
         <li><a href="ateliers.html">Les ateliers</a></li>
         <li><a href="association.html">L’association</a></li>
         <li><a href="contact.html">Contact et adhésion</a></li>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
       </ul>
     </nav>
-    <p><small>© 2027 Clé de 15 — association loi 1901</small></p>
+    <p class="footer__copyright"><small>© 2027 Clé de 15 — association loi 1901</small></p>
   </footer>
 </body>
 </html>
