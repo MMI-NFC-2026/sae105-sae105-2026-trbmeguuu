@@ -18,7 +18,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le CSS
 
-- Le système est posé en variables en haut de `css/style.css`, avec les noms de la maquette (`--rouge`, `--texte-affiche`, `--espace-xl`…). Les tailles de texte sont en `rem` pour suivre le réglage de taille du navigateur.
+- Le système est posé en variables en haut de `css/style.css`, nommées par rôle comme dans Figma (`--texte`, `--accent`, `--taille-affiche`, `--espace-xl`…). La base vient du TP 4 / TP 5 (BBrands), adaptée à la charte.
+- Le site s’adapte au zoom : tailles de texte et espacements en `rem`, `line-height` sans unité, médias limités à `max-width: 100%`, `min-height` au lieu de hauteurs fixes, points de rupture en `em`. Seule la gouttière (20 px) reste en px. Vérifié à une largeur de 320 px (zoom à 400 % sur un écran de 1280 px) : rien ne déborde, les cartes s’empilent et le menu repasse en burger.
 - Sans classes, tout est ciblé par balise et par position : `main > section:first-child` pour l’accroche, `article:has(> img)` pour une carte, `main section > a:last-child` pour les boutons. C’est plus fragile : si l’ordre des sections change dans le HTML, il faut revoir les sélecteurs.
 - Mise en page pensée d’abord pour le mobile (360 px, comme la maquette), puis une adaptation à partir de 60em : menu en ligne, cartes en grille de trois colonnes.
 - Marge latérale unique : `max(20px, (100% - 1120px) / 2)`, qui donne 20 px sur mobile et centre le contenu sur grand écran.
