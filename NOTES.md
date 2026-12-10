@@ -7,7 +7,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - La maquette Figma sert de référence : couleurs, polices, tailles et espacements ont été relevés dans ses variables (noir `#0d0d0d`, rouge `#d0182a`, jaune `#ffe600`, fond `#f1f1ee` ; Barlow et Barlow Condensed ; échelle 14 / 16 / 20 / 28 / 40 / 56 px ; espaces de 4 à 32 px ; aucun arrondi).
 - Difficulté : la lecture de la maquette depuis Claude échouait, car le connecteur Figma était relié au compte d’une autre personne. Il a fallu le reconnecter avec mon propre compte.
 - Ajouté depuis dans Figma : la page 404, les boutons du carrousel, les cartes partenaires, le plan d’accès, et les cartes d’ateliers / le pied de page en composants réutilisés.
-- Reste à faire dans Figma : reporter la demande du client (jeudi).
+- Jeudi : la demande du client (ticket #2, bourse aux vélos) est à reporter dans la maquette : bandeau jaune sous l’accroche de l’accueil, et « Bourse aux vélos » dans les objets du champ du formulaire de contact. (Bloqué un moment : Figma refusait à nouveau l’accès au fichier.)
 
 ## Le HTML
 
@@ -16,6 +16,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Premier jet (mercredi matin) : pas de `class`, pas d’`id`, pas de `blockquote`. Conséquences : les champs de formulaire sont placés à l’intérieur de leur `<label>` (le lien entre l’étiquette et le champ se fait sans `id`) ; les citations sont faites avec `figure` + `p` + `figcaption`.
 - Mercredi soir, pour reprendre ce qu’on a fait en TP : classes BEM sur les composants communs (`header`, `bouton`, `carte`, `etiquette`, `temoignage`, `footer`, `fil-ariane`), menu en `popover` avec `id="menu"` (R112 TP 2), icônes en fichiers SVG avec `alt=""` (R111 TP 1), favicon, préchargement des polices, `muted` sur la vidéo (R111 TP 2), plan d’accès en image avec un lien OpenStreetMap (R111 TP 3), page `404.html` avec un formulaire de recherche.
 - Fait : hébergeur (Netlify) dans les mentions légales ; plan d’accès (exporté depuis Figma, l’adresse étant fictive).
+- Jeudi : la demande du client (ticket #2) ajoute une `section` « Bourse aux vélos » juste sous l’accroche (date dans `<time>`, bouton vers le formulaire) et une `<option>` « Bourse aux vélos » dans le champ Objet.
+- Jeudi : classes BEM sur les pages intérieures (`filtres`, `champ`, `case`, `fiche__entete`, `infos`, `liste-coches`, `galerie`, `equipe`, `partenaires`, `coordonnees`). Sur les fiches, la photo passe en fond de l’en-tête (défi) ; sa légende reste sous l’en-tête.
 - À faire : passer les huit pages au validateur W3C (HTML) et la feuille au validateur CSS.
 
 ## Le CSS
@@ -31,9 +33,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 ## Le défi de ma charte
 
 - Charte « Contrasté énergique » : texte sur image, accroche plein cadre, lisible sur toute la photo.
-- Réalisé sur l’accueil avec deux fonds superposés : un `linear-gradient()` au-dessus de la photo (`url()`). Le voile reprend les trois valeurs de la maquette : noir à 15 % en haut, 55 % au milieu, 92 % en bas.
+- Réalisé sur l’accueil, puis jeudi sur les deux fiches d’atelier (le titre sur la photo, comme dans la maquette), avec deux fonds superposés : un `linear-gradient()` au-dessus de la photo (`url()`). Le voile reprend les trois valeurs de la maquette : noir à 15 % en haut, 55 % au milieu, 92 % en bas.
 - Le voile fonce là où se trouve le texte : au moins 55 % de noir derrière le titre (contraste d’environ 4,7:1 même sur un pixel blanc de la photo), 92 % derrière le chapô et le bouton.
 - Le piège d’accessibilité : si la photo ne se charge pas, le texte blanc se retrouverait sur un fond blanc. Une couleur de fond noire est donc posée sous la photo (`background-color`).
+- Sur les fiches, chaque page donne sa photo dans une variable (`--photo`) : une seule règle pour le voile, une ligne par fiche pour la photo.
 - La photo étant un fond CSS, elle n’a pas d’`alt` : elle est décorative, et l’information est portée par le texte de l’accroche.
 
 ## L’accessibilité
@@ -59,11 +62,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 ## Le JavaScript
 
 - Premier jet : un menu burger en JavaScript (`js/menu.js`). Remplacé par le **menu en `popover`** vu en R112 TP 2 : il s’ouvre, se ferme, se ferme avec Échap et rend le focus au bouton **sans JavaScript**. Le panneau apparaît en fondu (`@starting-style`, `allow-discrete`), les barres se changent en croix en CSS, et la page ne défile plus tant qu’il est ouvert (`html:has(... :popover-open)`).
-- À faire jeudi : le carrousel des prochains ateliers, en reprenant le R112 TP 3 (`scroll-snap`, `scrollBy`, largeur d’un item avec `clientWidth`, `aria-live="polite"`).
+- Jeudi : le carrousel des prochains ateliers (`js/carousel.js`), repris du R112 TP 3 : `flex` + `overflow-x` + `scroll-snap` en CSS, `scrollBy()` avec la largeur d’un item (`clientWidth`, plus l’espace entre les cartes) en JavaScript. Ajouts : la largeur est recalculée à chaque clic (elle change si on zoome), le défilement n’est plus animé si l’utilisateur a demandé moins d’animations (`prefers-reduced-motion`), et « Atelier 1 sur 3 » se met à jour, annoncé par `aria-live="polite"`.
+- Sans JavaScript, la liste reste une liste qu’on fait défiler au doigt.
 
 ## L’IA
 
-Outil utilisé : Claude Opus 5.5 (Anthropic), dans Claude Code (VS Code).
+Outil utilisé : Claude Opus(Anthropic).
 
 Ce que l’IA a produit :
 - à partir de `CONTENU.md`, adaptation à la consigne « sans class, id ni blockquote » ;
@@ -71,7 +75,8 @@ Ce que l’IA a produit :
 - la recherche et le téléchargement de la vidéo (Pexels, cottonbro studio), et ses sous-titres : la vidéo n’ayant pas de son, les sous-titres racontent la scène, ils ont été écrits par l’IA à partir d’images extraites de la vidéo ;
 - le CSS (`css/style.css`), le script du menu (`js/menu.js`) et le téléchargement des polices ;
 - une première rédaction de ces notes, à partir de notre conversation ;
-- mercredi soir : la relecture des 10 TP de R111 et R112, puis le remplacement de ce qui n’avait pas été vu en TP (menu en JS, grille, icônes en `mask`, sélecteurs sans classes) par les techniques des TP, l’export WebP, le favicon, la page 404, le plan d’accès et l’hébergeur.
+- jeudi : la demande du client dans la maquette et dans le site, la mise en forme des pages intérieures, le défi sur les fiches et le carrousel (d’après le R112 TP 3) ;
+- mercredi soir : la relecture des 10 TP de R111 et R112, pour me donner des consignes de remplacement de ce on peux mettre dans le code (menu en JS, grille, icônes en `mask`, sélecteurs sans classes) par les techniques des TP, l’export WebP, le favicon, la page 404, le plan d’accès et l’hébergeur.
 
 Ce que j’ai décidé ou fait :
 - appliquer la consigne du prof sur les `class`, `id` et `blockquote` ;

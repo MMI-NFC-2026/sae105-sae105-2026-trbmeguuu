@@ -49,19 +49,19 @@
       </ol>
     </nav>
 
-    <article>
-      <p>Débutant</p>
-      <h1>Réparer une crevaison</h1>
-      <p>Deux heures pour apprendre à démonter une roue, trouver la fuite, poser une rustine et regonfler à la bonne pression.</p>
+    <article class="fiche">
+      <!-- Défi de la charte, 2e page : le titre sur la photo, comme l’accroche.
+           La photo est posée en fond en CSS (.fiche__entete--crevaison) sous un linear-gradient. -->
+      <header class="fiche__entete fiche__entete--crevaison">
+        <p class="etiquette">Débutant</p>
+        <h1 class="fiche__titre">Réparer une crevaison</h1>
+        <p class="fiche__chapo">Deux heures pour apprendre à démonter une roue, trouver la fuite, poser une rustine et regonfler à la bonne pression.</p>
+      </header>
+      <p class="fiche__legende">Les démonte-pneus&nbsp;: toujours deux, jamais un tournevis.</p>
 
-      <figure>
-        <img src="images/fiche-crevaison.webp" alt="Des démonte-pneus sur un pneu" width="1200" height="799">
-        <figcaption>Les démonte-pneus&nbsp;: toujours deux, jamais un tournevis.</figcaption>
-      </figure>
-
-      <section>
-        <h2>Infos pratiques</h2>
-        <dl>
+      <section class="fiche__infos">
+        <h2 class="titre-2">Infos pratiques</h2>
+        <dl class="infos">
           <dt>Date</dt>
           <dd><time datetime="2027-01-16">samedi 16 janvier 2027</time></dd>
           <dt>Horaire</dt>
@@ -76,9 +76,9 @@
         <a class="bouton" href="contact.html">S’inscrire à cet atelier <img src="icons/fleche-blanc.svg" alt="" width="20" height="20"></a>
       </section>
 
-      <section>
+      <section class="fiche__section">
         <h2>Ce que vous allez apprendre</h2>
-        <ul>
+        <ul class="liste-coches">
           <li>Démonter et remonter une roue sans abîmer la jante</li>
           <li>Trouver la fuite, même minuscule</li>
           <li>Poser une rustine qui tient</li>
@@ -86,22 +86,21 @@
         </ul>
       </section>
 
-      <section>
-        <h2>À apporter</h2>
+      <section class="fiche__section">
+        <h2 class="titre-2">À apporter</h2>
         <p>Votre vélo, et une chambre à air de rechange si vous en avez une. Les outils sont fournis.</p>
       </section>
 
-      <!-- Galerie : deviendra le carrousel (jeudi) -->
-      <section>
+      <section class="fiche__section">
         <h2>En images</h2>
-        <ul>
+        <ul class="galerie">
           <li><img src="images/galerie-1.webp" alt="Un bénévole et une adhérente à l’atelier" width="800" height="1200" loading="lazy"></li>
           <li><img src="images/galerie-2.webp" alt="L’atelier vu d’ensemble, en soirée" width="1200" height="900" loading="lazy"></li>
         </ul>
       </section>
     </article>
 
-    <section>
+    <section class="section autre-atelier">
       <h2>Un autre atelier&nbsp;?</h2>
       <article class="carte">
         <img class="carte__image" src="images/item-4-regler-ses-freins.webp" alt="Une clé Allen sur un étrier de frein" width="800" height="450" loading="lazy">

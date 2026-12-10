@@ -51,40 +51,41 @@
     <h1>Contact et adhésion</h1>
     <p>Une question, une inscription, un vélo à donner&nbsp;? Écrivez-nous&nbsp;: un bénévole vous répond sous 48 heures.</p>
 
-    <form method="post">
+    <form class="formulaire" method="post">
       <p>
-        <label>Nom
+        <label class="champ">Nom
           <input type="text" name="nom" autocomplete="name" required>
         </label>
       </p>
       <p>
-        <label>Courriel
+        <label class="champ">Courriel
           <input type="email" name="courriel" autocomplete="email" required>
-          <small>Pour vous répondre — jamais transmis.</small>
+          <small class="champ__aide">Pour vous répondre — jamais transmis.</small>
         </label>
       </p>
       <p>
-        <label>Téléphone (facultatif)
+        <label class="champ">Téléphone (facultatif)
           <input type="tel" name="telephone" autocomplete="tel">
         </label>
       </p>
       <p>
-        <label>Objet
+        <label class="champ">Objet
           <select name="objet">
             <option value="adhesion">Adhésion</option>
             <option value="inscription">Inscription à un atelier</option>
             <option value="don">Don de vélo</option>
+            <option value="bourse">Bourse aux vélos</option>
             <option value="autre">Autre</option>
           </select>
         </label>
       </p>
       <p>
-        <label>Message
+        <label class="champ">Message
           <textarea name="message" rows="6" required></textarea>
         </label>
       </p>
       <p>
-        <label>
+        <label class="case">
           <input type="checkbox" name="accord" required>
           J’accepte que mes données servent uniquement à traiter ma demande.
         </label>
@@ -94,14 +95,14 @@
       </p>
     </form>
 
-    <section>
+    <section class="section">
       <h2>Nous trouver</h2>
-      <address>
-        14 rue de la Côte, 25200 Montbéliard<br>
-        <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a><br>
-        <a href="tel:+33353010015">03 53 01 00 15</a>
+      <address class="coordonnees">
+        <p class="coordonnees__ligne"><img src="icons/lieu-rouge.svg" alt="" width="20" height="20"> 14 rue de la Côte, 25200 Montbéliard</p>
+        <p class="coordonnees__ligne"><img src="icons/horloge-rouge.svg" alt="" width="20" height="20"> mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
+        <p class="coordonnees__ligne"><img src="icons/courriel-rouge.svg" alt="" width="20" height="20"> <a href="mailto:bonjour@cle-de-15.fr">bonjour@cle-de-15.fr</a></p>
+        <p class="coordonnees__ligne"><img src="icons/telephone-rouge.svg" alt="" width="20" height="20"> <a href="tel:+33353010015">03 53 01 00 15</a></p>
       </address>
-      <p>mercredi 17 h – 20 h · samedi 9 h 30 – 12 h 30</p>
       <!-- Plan en image + lien vers une carte en ligne, comme la page contact du R111 TP 3 -->
       <img class="plan" src="images/plan-acces.webp" alt="Plan d’accès : l’atelier se trouve au 14 rue de la Côte, à Montbéliard, à l’angle d’une rue transversale." width="640" height="400" loading="lazy">
       <p><a class="lien-fleche" href="https://www.openstreetmap.org/search?query=rue%20de%20la%20C%C3%B4te%2C%20Montb%C3%A9liard"><img src="icons/fleche-rouge.svg" alt="" width="20" height="20"> Ouvrir le plan dans OpenStreetMap</a></p>

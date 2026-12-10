@@ -49,19 +49,19 @@
       </ol>
     </nav>
 
-    <article>
-      <p>Intermédiaire</p>
-      <h1>Régler ses freins à disque</h1>
-      <p>Un frein qui frotte, qui couine ou qui freine mal se règle presque toujours en dix minutes. Encore faut-il savoir où regarder.</p>
+    <article class="fiche">
+      <!-- Défi de la charte, 2e page : le titre sur la photo, comme l’accroche.
+           La photo est posée en fond en CSS (.fiche__entete--freins) sous un linear-gradient. -->
+      <header class="fiche__entete fiche__entete--freins">
+        <p class="etiquette">Intermédiaire</p>
+        <h1 class="fiche__titre">Régler ses freins à disque</h1>
+        <p class="fiche__chapo">Un frein qui frotte, qui couine ou qui freine mal se règle presque toujours en dix minutes. Encore faut-il savoir où regarder.</p>
+      </header>
+      <p class="fiche__legende">Recentrer l’étrier&nbsp;: une clé Allen de 5, et de la patience.</p>
 
-      <figure>
-        <img src="images/fiche-freins.webp" alt="Une clé Allen sur un étrier de frein" width="1200" height="675">
-        <figcaption>Recentrer l’étrier&nbsp;: une clé Allen de 5, et de la patience.</figcaption>
-      </figure>
-
-      <section>
-        <h2>Infos pratiques</h2>
-        <dl>
+      <section class="fiche__infos">
+        <h2 class="titre-2">Infos pratiques</h2>
+        <dl class="infos">
           <dt>Date</dt>
           <dd><time datetime="2027-01-20">mercredi 20 janvier 2027</time></dd>
           <dt>Horaire</dt>
@@ -76,9 +76,9 @@
         <a class="bouton" href="contact.html">S’inscrire à cet atelier <img src="icons/fleche-blanc.svg" alt="" width="20" height="20"></a>
       </section>
 
-      <section>
+      <section class="fiche__section">
         <h2>Ce que vous allez apprendre</h2>
-        <ul>
+        <ul class="liste-coches">
           <li>Reconnaître un frein mécanique d’un frein hydraulique</li>
           <li>Recentrer un étrier qui frotte</li>
           <li>Contrôler l’usure des plaquettes</li>
@@ -86,22 +86,21 @@
         </ul>
       </section>
 
-      <section>
-        <h2>À apporter</h2>
+      <section class="fiche__section">
+        <h2 class="titre-2">À apporter</h2>
         <p>Votre vélo, propre si possible&nbsp;: un disque gras ne freine plus. Les plaquettes de rechange sont vendues à prix coûtant.</p>
       </section>
 
-      <!-- Galerie : deviendra le carrousel (jeudi) -->
-      <section>
+      <section class="fiche__section">
         <h2>En images</h2>
-        <ul>
+        <ul class="galerie">
           <li><img src="images/galerie-1.webp" alt="Un bénévole et une adhérente à l’atelier" width="800" height="1200" loading="lazy"></li>
           <li><img src="images/galerie-2.webp" alt="L’atelier vu d’ensemble, en soirée" width="1200" height="900" loading="lazy"></li>
         </ul>
       </section>
     </article>
 
-    <section>
+    <section class="section autre-atelier">
       <h2>Un autre atelier&nbsp;?</h2>
       <article class="carte">
         <img class="carte__image" src="images/item-3-reparer-une-crevaison.webp" alt="Des démonte-pneus sur un pneu" width="800" height="532" loading="lazy">
