@@ -10,6 +10,7 @@
   <link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="src/js/lightbox.js"></script>
 </head>
 <body>
 
@@ -56,6 +57,7 @@
         <p class="etiquette">Intermédiaire</p>
         <h1 class="fiche__titre">Régler ses freins à disque</h1>
         <p class="fiche__chapo">Un frein qui frotte, qui couine ou qui freine mal se règle presque toujours en dix minutes. Encore faut-il savoir où regarder.</p>
+        <a class="fiche__agrandir" href="images/fiche-freins.webp" data-lightbox data-alt="Une clé Allen sur un étrier de frein" data-legende="Recentrer l’étrier : une clé Allen de 5, et de la patience."><img src="icons/agrandir-noir.svg" alt="" width="20" height="20"> Agrandir la photo</a>
       </header>
       <p class="fiche__legende">Recentrer l’étrier&nbsp;: une clé Allen de 5, et de la patience.</p>
 
@@ -94,8 +96,8 @@
       <section class="fiche__section">
         <h2>En images</h2>
         <ul class="galerie">
-          <li><img src="images/galerie-1.webp" alt="Un bénévole et une adhérente à l’atelier" width="800" height="1200" loading="lazy"></li>
-          <li><img src="images/galerie-2.webp" alt="L’atelier vu d’ensemble, en soirée" width="1200" height="900" loading="lazy"></li>
+          <li><a class="galerie__lien" href="images/galerie-1.webp" data-lightbox><img src="images/galerie-1.webp" alt="Un bénévole et une adhérente à l’atelier" width="800" height="1200" loading="lazy"></a></li>
+          <li><a class="galerie__lien" href="images/galerie-2.webp" data-lightbox><img src="images/galerie-2.webp" alt="L’atelier vu d’ensemble, en soirée" width="1200" height="900" loading="lazy"></a></li>
         </ul>
       </section>
     </article>
@@ -110,6 +112,27 @@
         <p class="carte__info"><img src="icons/lieu-gris.svg" alt="" width="20" height="20"> L’atelier, Montbéliard</p>
       </article>
     </section>
+
+    <!-- Lightbox (ticket #3), reprise du R112 TP 5 : un <dialog> ouvert avec showModal().
+         Sans JavaScript, chaque photo reste un lien vers l’image en grand. -->
+    <dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+      <button class="lightbox__bouton lightbox__bouton--fermer" type="button" aria-label="Fermer la photo et revenir à la fiche" autofocus>
+        <img src="icons/fermer-noir.svg" alt="" width="24" height="24">
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" src="images/fiche-freins.webp" alt="Une clé Allen sur un étrier de frein" width="1200" height="675">
+        <figcaption class="lightbox__legende">Recentrer l’étrier&nbsp;: une clé Allen de 5, et de la patience.</figcaption>
+      </figure>
+      <div class="lightbox__commandes">
+        <button class="lightbox__bouton lightbox__bouton--prev" type="button" aria-label="Photo précédente">
+          <img src="icons/fleche-noir.svg" alt="" width="24" height="24">
+        </button>
+        <p class="lightbox__position" aria-live="polite">Photo 1 sur 3</p>
+        <button class="lightbox__bouton lightbox__bouton--next" type="button" aria-label="Photo suivante">
+          <img src="icons/fleche-noir.svg" alt="" width="24" height="24">
+        </button>
+      </div>
+    </dialog>
   </main>
 
   <footer class="footer">

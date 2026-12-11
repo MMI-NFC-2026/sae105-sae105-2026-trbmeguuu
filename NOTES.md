@@ -7,7 +7,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - La maquette Figma sert de référence : couleurs, polices, tailles et espacements ont été relevés dans ses variables (noir `#0d0d0d`, rouge `#d0182a`, jaune `#ffe600`, fond `#f1f1ee` ; Barlow et Barlow Condensed ; échelle 14 / 16 / 20 / 28 / 40 / 56 px ; espaces de 4 à 32 px ; aucun arrondi).
 - Difficulté : la lecture de la maquette depuis Claude échouait, car le connecteur Figma était relié au compte d’une autre personne. Il a fallu le reconnecter avec mon propre compte.
 - Ajouté depuis dans Figma : la page 404, les boutons du carrousel, les cartes partenaires, le plan d’accès, et les cartes d’ateliers / le pied de page en composants réutilisés.
-- Jeudi : la demande du client (ticket #2, bourse aux vélos) est à reporter dans la maquette : bandeau jaune sous l’accroche de l’accueil, et « Bourse aux vélos » dans les objets du champ du formulaire de contact. (Bloqué un moment : Figma refusait à nouveau l’accès au fichier.)
+- Jeudi : la demande du client (ticket #2, bourse aux vélos) est reportée dans la maquette : bandeau jaune sous l’accroche de l’accueil, et « Bourse aux vélos » dans les objets du champ du formulaire de contact. (Bloqué un moment : le connecteur Figma était de nouveau relié à un autre compte.)
+- Vendredi : l’état ouvert de la lightbox (ticket #3) est ajouté dans la maquette, à côté de la fiche « atelier-crevaison ».
 
 ## Le HTML
 
@@ -64,6 +65,9 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Premier jet : un menu burger en JavaScript (`js/menu.js`). Remplacé par le **menu en `popover`** vu en R112 TP 2 : il s’ouvre, se ferme, se ferme avec Échap et rend le focus au bouton **sans JavaScript**. Le panneau apparaît en fondu (`@starting-style`, `allow-discrete`), les barres se changent en croix en CSS, et la page ne défile plus tant qu’il est ouvert (`html:has(... :popover-open)`).
 - Jeudi : le carrousel des prochains ateliers (`js/carousel.js`), repris du R112 TP 3 : `flex` + `overflow-x` + `scroll-snap` en CSS, `scrollBy()` avec la largeur d’un item (`clientWidth`, plus l’espace entre les cartes) en JavaScript. Ajouts : la largeur est recalculée à chaque clic (elle change si on zoome), le défilement n’est plus animé si l’utilisateur a demandé moins d’animations (`prefers-reduced-motion`), et « Atelier 1 sur 3 » se met à jour, annoncé par `aria-live="polite"`.
 - Sans JavaScript, la liste reste une liste qu’on fait défiler au doigt.
+- Vendredi : la **lightbox** des fiches (ticket #3), reprise du R112 TP 5 : un `<dialog id="lightbox">` ouvert avec `showModal()`, un seul écouteur de clic sur la page (`evt.target.closest(...)`, comme le `matches()` du TP) et l’adresse de la photo lue dans le lien. Ajouts par rapport au TP : boutons précédent / suivant (on boucle après la dernière photo), bouton fermer, légende affichée seulement quand la photo en a une, « Photo 1 sur 3 » annoncé par `aria-live`, flèches du clavier. Échap ferme tout seul et le navigateur rend le focus à la photo cliquée : on revient à la fiche au même endroit.
+- Les photos sont des liens vers l’image en grand : sans JavaScript, elles s’ouvrent quand même. La grande photo étant un fond CSS (défi), on l’ouvre par un lien « Agrandir la photo » dont la zone cliquable couvre tout l’en-tête.
+- Le JavaScript est rangé dans `src/js/` (consigne de l’agence) : `src/js/carousel.js` et `src/js/lightbox.js`, chacun avec, en commentaire, les pages où on le voit.
 
 ## L’IA
 

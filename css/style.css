@@ -887,6 +887,7 @@ main > .cartes {
    Même principe que l’accroche : voile en dégradé + photo, et une couleur de fond
    noire si la photo ne charge pas. Chaque fiche donne sa photo dans --photo. */
 .fiche__entete {
+  position: relative;    /* repère du lien « Agrandir la photo », étendu à tout l’en-tête */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -901,6 +902,37 @@ main > .cartes {
   background-size: cover;
   background-position: center;
 }
+/* « Agrandir la photo » (ticket #3) : un vrai lien, visible, et dont la zone
+   cliquable s’étend à tout l’en-tête : toucher la photo l’ouvre en grand. */
+.fiche__agrandir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  min-height: var(--cible-min);
+  margin-block-start: var(--espace-m);
+  padding: var(--espace-xs) var(--espace-m);
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texte);
+  background-color: var(--surface);
+  border: var(--trait-fort) solid var(--bordure);
+  transition: background-color var(--duree);
+}
+.fiche__agrandir::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
+.fiche__agrandir:hover {
+  color: var(--texte);
+  background-color: var(--accent-vif);
+}
+.fiche__agrandir:focus-visible {
+  outline-color: var(--accent-vif);
+}
+
 .fiche__entete--crevaison {
   --photo: url("../images/fiche-crevaison.webp");
 }
@@ -978,6 +1010,16 @@ main > .cartes {
 .galerie li {
   flex: 1 1 0;
 }
+.galerie__lien {
+  display: block;
+  cursor: zoom-in;
+}
+.galerie__lien img {
+  transition: opacity var(--duree);
+}
+.galerie__lien:hover img {
+  opacity: 0.85;
+}
 .galerie img {
   width: 100%;
   aspect-ratio: 1;
@@ -988,6 +1030,115 @@ main > .cartes {
   max-width: 22rem;
   height: auto;
   margin-block-start: var(--espace-m);
+}
+
+/* --- Lightbox des fiches (ticket #3), reprise du R112 TP 5 ---
+   Le <dialog> prend tout l’écran ; le fond (::backdrop) est le noir de la charte à 92 %,
+   comme le bas du voile des photos (couleur/voile-image/bas dans Figma). */
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--espace-m);
+  border: 0;
+  color: var(--texte-inverse);
+  background: transparent;
+  overflow: hidden;
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-m);
+  animation: lightbox-open var(--duree-mouvement);
+}
+@keyframes lightbox-open {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+.lightbox::backdrop {
+  background: rgb(13 13 13 / 92%);
+  animation: backdrop-fade-in var(--duree);
+}
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: 0;
+  margin: 0;
+}
+.lightbox__image {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+}
+.lightbox__legende {
+  max-width: 40rem;
+  font-size: var(--taille-petite);
+  text-align: center;
+}
+
+.lightbox__commandes {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+}
+.lightbox__position {
+  margin: 0;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+}
+
+/* Les trois boutons : blancs, carrés, 48 px (comme ceux du carrousel) */
+.lightbox__bouton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--dimension-controle);
+  height: var(--dimension-controle);
+  padding: 0;
+  background-color: var(--surface);
+  border: var(--trait-fort) solid var(--surface);
+  border-radius: var(--rayon);
+  cursor: pointer;
+  transition: background-color var(--duree);
+}
+.lightbox__bouton:hover {
+  background-color: var(--accent-vif);
+  border-color: var(--accent-vif);
+}
+.lightbox__bouton:active img {
+  transform: scale(0.9);
+}
+.lightbox__bouton img {
+  transition: transform var(--duree-mouvement);
+}
+.lightbox__bouton--prev img {
+  transform: rotate(180deg);
+}
+.lightbox__bouton--prev:active img {
+  transform: rotate(180deg) scale(0.9);
+}
+.lightbox__bouton--fermer {
+  position: absolute;
+  top: var(--espace-m);
+  right: var(--espace-m);
+}
+.lightbox :focus-visible {
+  outline-color: var(--accent-vif);
 }
 
 /* --- Association --- */
