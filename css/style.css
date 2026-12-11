@@ -707,9 +707,11 @@ html:has(.header__menu:popover-open) {
   scroll-padding-inline: var(--marge);
 }
 .carousel__item {
-  /* chaque carte prend 80 % de la largeur, sans dépasser 22 rem */
+  /* chaque carte prend 80 % de la largeur, sans dépasser 30 rem :
+     même sur un grand écran, les 3 cartes ne tiennent pas toutes à la fois,
+     on voit qu’il y a une suite et le carrousel défile. */
   flex: 0 0 80%;
-  max-width: 22rem;
+  max-width: 30rem;
   scroll-snap-align: start;
 }
 
