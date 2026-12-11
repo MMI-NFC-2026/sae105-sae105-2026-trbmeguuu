@@ -12,7 +12,7 @@
 
 - **Nom** : Matias COELHO--DANTA
 - **Groupe** : Gr A2
-- **URL du site** :
+- **URL du site** : https://matiascoelhodanta.fr (domaine en cours d’activation chez Infomaniak ; en attendant : https://cle-de-15.netlify.app)
 - **URL Figma** : https://www.figma.com/design/vj496rOM4MbzN3uITabExs
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.

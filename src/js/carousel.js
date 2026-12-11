@@ -1,6 +1,6 @@
 // *** CAROUSEL *** — repris du R112 TP 3, adapté aux cartes d'ateliers de l'accueil
 // Page où on le voit : index.html (accueil), section « Les prochains ateliers ».
-// En ligne : <URL du site>/index.html — compléter quand le site est publié sur Netlify.
+// En ligne : https://cle-de-15.netlify.app/index.html
 const carousel = document.querySelector(".carousel__container");
 const prevButton = document.querySelector(".carousel__button--prev");
 const nextButton = document.querySelector(".carousel__button--next");

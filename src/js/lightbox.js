@@ -1,8 +1,7 @@
 // *** LIGHTBOX *** — reprise du R112 TP 5 (dialog + showModal), demande du client (ticket #3)
 // Pages où on la voit : atelier-crevaison.html et atelier-freins.html
 // (la grande photo de la fiche et les deux photos de la galerie « En images »).
-// En ligne : <URL du site>/atelier-crevaison.html et <URL du site>/atelier-freins.html
-// — compléter quand le site est publié sur Netlify.
+// En ligne : https://cle-de-15.netlify.app/atelier-crevaison.html et https://cle-de-15.netlify.app/atelier-freins.html
 
 const lightBox = document.querySelector("#lightbox");
 
